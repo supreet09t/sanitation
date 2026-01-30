@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue - Smart Sanitation System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-recycle"></i>
+                <h1>Smart Sanitation System</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="report.html" class="nav-link active">
+                    <i class="fas fa-plus-circle"></i> Reports
+                </a>
+                <a href="index.html#notifications" class="nav-link">
+                    <i class="fas fa-bell"></i> Notifications
+                    <span class="notification-badge" id="notification-count">0</span>
+                </a>
+                <a href="admin.html" class="nav-link">
+                    <i class="fas fa-user-shield"></i> Admin Login
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Report Form Section -->
+    <section class="report-section">
+        <div class="container">
+            <div class="report-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Report a Sanitation Issue</h2>
+                <p>Help us keep our community clean by reporting issues you encounter.</p>
+            </div>
+
+            <div class="report-content">
+                <form id="report-form" class="report-form">
+                    <!-- Basic Information -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-info-circle"></i> Issue Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="title">Issue Title *</label>
+                            <input type="text" id="title" name="title" required 
+                                   placeholder="Brief description of the issue">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Detailed Description *</label>
+                            <textarea id="description" name="description" required 
+                                      placeholder="Provide more details about the issue, its severity, and any relevant information"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="Garbage">Garbage Collection</option>
+                                <option value="Toilet">Public Toilet</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-camera"></i> Photo Evidence</h3>
+                        
+                        <div class="form-group">
+                            <label for="image">Upload Photo</label>
+                            <div class="image-upload-container">
+                                <input type="file" id="image" name="image" accept="image/*">
+                                <div class="upload-placeholder" id="upload-placeholder">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Click to upload or drag and drop</p>
+                                    <span>PNG, JPG, GIF up to 10MB</span>
+                                </div>
+                                <div class="image-preview" id="image-preview" style="display: none;">
+                                    <img id="preview-img" src="/placeholder.svg" alt="Preview">
+                                    <button type="button" class="remove-image" id="remove-image">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Picker -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                        
+                        <div class="location-container">
+                            <div class="location-inputs">
+                                <div class="form-group">
+                                    <label for="latitude">Latitude</label>
+                                    <input type="number" id="latitude" name="latitude" step="any" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="longitude">Longitude</label>
+                                    <input type="number" id="longitude" name="longitude" step="any" readonly>
+                                </div>
+                                <button type="button" class="location-btn" id="get-location">
+                                    <i class="fas fa-crosshairs"></i> Use My Location
+                                </button>
+                            </div>
+                            
+                            <div class="map-picker">
+                                <p><i class="fas fa-info-circle"></i> Click on the map to set the exact location of the issue</p>
+                                <div id="location-map" class="location-map"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="window.history.back()">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn-primary" id="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Submit Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success">
+            <div class="modal-header">
+                <i class="fas fa-check-circle"></i>
+                <h3>Report Submitted Successfully!</h3>
+            </div>
+            <div class="modal-body">
+                <p>Thank you for reporting this issue. Your report has been assigned ID: <strong id="report-id"></strong></p>
+                <p>You will receive notifications about the progress of your report.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="window.location.href='index.html'">
+                    <i class="fas fa-home"></i> Back to Dashboard
+                </button>
+                <button class="btn-secondary" onclick="window.location.reload()">
+                    <i class="fas fa-plus"></i> Report Another Issue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Smart Sanitation & Waste Reporting System. Making communities cleaner together.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

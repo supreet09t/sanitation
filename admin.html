@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Sanitation System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-user-shield"></i>
+                <h2>Admin Login</h2>
+                <p>Access the administrative dashboard</p>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required 
+                           placeholder="Enter your username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required 
+                           placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                
+                <div class="login-demo">
+                    <p><i class="fas fa-info-circle"></i> Demo Credentials:</p>
+                    <p><strong>Username:</strong> admin | <strong>Password:</strong> admin123</p>
+                </div>
+            </form>
+            
+            <div class="login-error" id="login-error" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>Invalid username or password</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="admin-dashboard" style="display: none;">
+        <!-- Header with Navigation -->
+        <header class="header">
+            <div class="container">
+                <div class="nav-brand">
+                    <i class="fas fa-recycle"></i>
+                    <h1>Admin Dashboard</h1>
+                </div>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Public View
+                    </a>
+                    <span class="nav-user">
+                        <i class="fas fa-user"></i> Welcome, Admin
+                    </span>
+                    <button class="nav-link logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Admin Stats -->
+        <section class="admin-stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card total">
+                        <i class="fas fa-clipboard-list"></i>
+                        <div class="stat-info">
+                            <h3 id="admin-total-reports">0</h3>
+                            <p>Total Reports</p>
+                        </div>
+                    </div>
+                    <div class="stat-card pending">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <h3 id="admin-pending-reports">0</h3>
+                            <p>Pending Review</p>
+                        </div>
+                    </div>
+                    <div class="stat-card progress">
+                        <i class="fas fa-cog"></i>
+                        <div class="stat-info">
+                            <h3 id="admin-progress-reports">0</h3>
+                            <p>In Progress</p>
+                        </div>
+                    </div>
+                    <div class="stat-card resolved">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h3 id="admin-resolved-reports">0</h3>
+                            <p>Resolved</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Management -->
+        <section class="admin-content">
+            <div class="container">
+                <div class="admin-header">
+                    <h3><i class="fas fa-tasks"></i> Manage Reports</h3>
+                    <div class="admin-filters">
+                        <select id="status-filter">
+                            <option value="">All Status</option>
+                            <option value="Submitted">Submitted</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="Garbage">Garbage</option>
+                            <option value="Toilet">Toilet</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-reports" id="admin-reports">
+                    <!-- Reports will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Report Detail Modal -->
+    <div id="report-modal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3><i class="fas fa-eye"></i> Report Details</h3>
+                <span class="close" id="close-modal">&times;</span>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Report details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Smart Sanitation & Waste Reporting System. Administrative Interface.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
